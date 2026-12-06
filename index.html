@@ -761,29 +761,6 @@
       padding: 0.75rem;
     }
 
-    /* Editable exhibition cells */
-    .editable-input {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 4px;
-      padding: 0.3rem 0.45rem;
-      color: var(--text-primary);
-      font-size: 0.83rem;
-    }
-
-    .editable-input:focus {
-      outline: none;
-      border-color: var(--cyan);
-      background: var(--bg-input);
-    }
-
-    .presentation-mode .exhibition-board {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.15rem;
-    }
-
     /* Responsive Breakpoints */
     @media (max-width: 1120px) {
       .lab-layout {
@@ -795,7 +772,7 @@
     }
 
     @media (max-width: 820px) {
-      .grid-2, .grid-3, .presentation-mode .exhibition-board {
+      .grid-2, .grid-3 {
         grid-template-columns: 1fr;
       }
       .main-container {
@@ -1624,8 +1601,6 @@
       <button class="nav-btn" data-tab="what-if"><span class="nav-num">06</span> What If? &amp; Research</button>
       <button class="nav-btn" data-tab="beyond"><span class="nav-num">07</span> Beyond Navigation</button>
       <button class="nav-btn" data-tab="theory"><span class="nav-num">08</span> Mathematical Theory</button>
-      <button class="nav-btn" data-tab="physical"><span class="nav-num">09</span> Physical Model</button>
-      <button class="nav-btn" data-tab="exhibition"><span class="nav-num">10</span> Exhibition Mode</button>
     </nav>
   </header>
 
@@ -1694,7 +1669,7 @@
               <strong>Established Theory &amp; Algorithms:</strong> Graph theory (Euler), Dijkstra&rsquo;s Algorithm (E. W. Dijkstra, devised 1956, published 1959), Breadth-First Search (Moore/Lee, 1957&ndash;1961), and A* Search (Hart, Nilsson, Raphael, 1968).
             </div>
             <div class="callout green">
-              <strong>Original ROUTEX Contribution:</strong> Interactive SVG laboratory, deterministic snapshot-rewind visualizer, offline client-side benchmark harness, physical board companion, and exhibition synthesis.
+              <strong>Original ROUTEX Contribution:</strong> Interactive SVG laboratory, deterministic snapshot-rewind visualizer, offline client-side benchmark harness, What-If sensitivity workspace, and cross-disciplinary labs.
             </div>
           </div>
         </div>
@@ -2742,240 +2717,6 @@
               <span class="badge badge-green" id="th-neg-bf-badge">Exact: d(B) = 2</span>
             </div>
             <div id="th-neg-bf-log" class="mono" style="font-size:0.79rem;line-height:1.5;"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         07. PHYSICAL MODEL COMPANION
-         ============================================================ -->
-    <section id="view-physical" class="page-view">
-      <div class="page-header">
-        <div>
-          <h1>Physical Model Companion</h1>
-          <p>Build a tactile cardboard-and-string weighted network matching ROUTEX&rsquo;s digital network for hands-on exhibition demonstrations.</p>
-        </div>
-        <div class="row">
-          <button class="btn btn-sm active-mode" id="phys-btn-sync-current">Match Current Graph</button>
-          <button class="btn btn-sm" id="phys-btn-use-default">Default A&ndash;G Sample</button>
-          <button class="btn btn-primary" id="phys-btn-print">Print Physical Guide</button>
-        </div>
-      </div>
-
-      <div class="lab-layout" style="margin-bottom:1.15rem;">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title" id="phys-board-title">Exact Physical Board Blueprint (Matches Current Graph)</h2>
-            <span class="badge badge-green" id="phys-optimal-badge">Optimal A &rarr; G = 13</span>
-          </div>
-          <div class="svg-stage">
-            <svg id="svg-physical" viewBox="0 0 800 460" aria-label="Physical model layout matching digital graph"></svg>
-            <div class="svg-legend">
-              <span>Board size recommendation: 60 cm &times; 40 cm foam board.</span>
-              <span style="color:var(--green);" id="phys-legend-path">Green path: A &rarr; C &rarr; B &rarr; D &rarr; E &rarr; G (Total = 13)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="stack">
-          <div class="card">
-            <div class="card-header">
-              <h2 class="card-title">Materials Checklist</h2>
-            </div>
-            <ul style="margin:0;padding-left:1.15rem;font-size:0.89rem;color:var(--text-secondary);display:grid;gap:0.38rem;">
-              <li>Rigid cardboard or foam board (approx. 60 cm &times; 40 cm)</li>
-              <li>Coloured paper circles (1 per vertex, e.g. A&ndash;G; highlight Source &amp; Dest)</li>
-              <li>Yarn, string, or thin coloured paper strips (edges)</li>
-              <li>Removable sticky number labels (for edge weights &amp; tentative distances)</li>
-              <li>Fine &amp; bold permanent markers</li>
-              <li>Ruler (for proportional layout spacing)</li>
-              <li>Glue stick, push-pins, or masking tape</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <h2 class="card-title">Assembly &amp; Manual Algorithm Steps</h2>
-            </div>
-            <ol style="margin:0;padding-left:1.2rem;font-size:0.87rem;color:var(--text-secondary);display:grid;gap:0.4rem;">
-              <li>Draw and mount the vertex circles matching the blueprint positions.</li>
-              <li>Connect pairs with strings according to the printable edge list below.</li>
-              <li>Attach removable weight labels beside each string edge.</li>
-              <li>Mark Source as <code>0</code> and Destination as <code>&infin;</code>.</li>
-              <li>Manually step through Dijkstra: pick lowest unvisited sticky label, update neighbors using <code>d[u] + w(u,v)</code>, place a checkmark on visited vertices.</li>
-              <li>Trace predecessors backwards from Destination to Source, then verify against ROUTEX&rsquo;s Algorithm Visualizer.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title" id="phys-edge-list-title">Printable Edge List</h2>
-            <button class="btn btn-sm" id="phys-btn-copy-edges">Copy Edge List</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Vertex u</th>
-                  <th>Vertex v</th>
-                  <th>Weight w(u, v)</th>
-                  <th>Role in Optimal Path</th>
-                </tr>
-              </thead>
-              <tbody id="phys-edge-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Judge Demonstration Script (60-Second Pitch, Default A&ndash;G Board)</h2>
-          </div>
-          <div class="callout" style="font-size:0.89rem;line-height:1.65;">
-            &ldquo;Welcome to <strong>ROUTEX</strong>. This physical board models a road or communication network with 7 hubs (A to G) and 11 weighted links.
-            If you naively count fewest stops from A to G, Breadth-First Search picks a 3-hop route (<code>A &rarr; B &rarr; F &rarr; G</code>) costing <strong>16</strong>.
-            Instead, using Dijkstra&rsquo;s algorithm manually with these sticky distance tags, we start at <code>A = 0</code>, visit <code>C = 2</code>, and discover that going <code>A &rarr; C &rarr; B</code> costs <code>3</code>&mdash;cheaper than direct <code>A &rarr; B = 4</code>!
-            Continuing this greedy relaxation yields <code>A &rarr; C &rarr; B &rarr; D &rarr; E &rarr; G</code>, a 5-hop route that costs only <strong>13</strong>.
-            Now on the ROUTEX screen, we verify the exact same mathematical steps digitally and test how execution time scales up to 400 vertices.&rdquo;
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         08. EXHIBITION PRESENTATION MODE
-         ============================================================ -->
-    <section id="view-exhibition" class="page-view">
-      <div class="page-header">
-        <div>
-          <h1>Exhibition Presentation &amp; Research Report</h1>
-          <p>Structured scientific presentation with clear attribution between established theory and original ROUTEX implementation &amp; measurements.</p>
-        </div>
-        <div class="row">
-          <button class="btn btn-sm btn-primary" id="exh-btn-import">Import Latest Performance Lab Results</button>
-          <button class="btn btn-sm" id="exh-btn-export-csv">Export CSV</button>
-          <button class="btn btn-sm" id="exh-btn-export-json">Export JSON</button>
-          <button class="btn btn-sm" id="exh-btn-toggle-board">Toggle 2-Column Board Layout</button>
-          <button class="btn btn-sm btn-green" id="exh-btn-print">Print / Export PDF</button>
-        </div>
-      </div>
-
-      <div id="exh-container" class="stack">
-        <div class="card">
-          <div class="row" style="justify-content:space-between;align-items:flex-start;">
-            <div>
-              <span class="badge badge-cyan" style="margin-bottom:0.4rem;">Mathematics &amp; Computing Exhibition Project</span>
-              <h2 style="font-size:1.4rem;margin:0.2rem 0;">ROUTEX: Mathematical Modelling &amp; Computational Analysis of Shortest-Path Optimization</h2>
-            </div>
-            <div class="row">
-              <span class="badge badge-slate">Theory: Established</span>
-              <span class="badge badge-green">Implementation: Original ROUTEX</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="exhibition-board stack">
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header"><h2 class="card-title">1. Abstract</h2><span class="badge badge-green">ROUTEX Synthesis</span></div>
-              <p style="font-size:0.89rem;color:var(--text-secondary);margin:0;">
-                ROUTEX investigates how weighted graph models and shortest-path algorithms identify minimum-cost routes in complex networks and how computational runtime scales with network size. Combining a client-side interactive graph editor, a reversible Dijkstra step visualizer, a multi-algorithm comparator (Dijkstra, BFS, A*), a deterministic benchmarking suite, and a physical board companion, the project bridges formal graph theory with measurable empirical computation.
-              </p>
-            </div>
-            <div class="card">
-              <div class="card-header"><h2 class="card-title">2. Problem Statement &amp; Research Question</h2><span class="badge badge-green">ROUTEX Inquiry</span></div>
-              <p style="font-size:0.89rem;color:var(--text-secondary);margin:0 0 0.5rem;">
-                Real-world networks rarely have uniform edge costs; minimizing hop count often fails to minimize distance, time, or cost.
-              </p>
-              <div class="callout" style="font-size:0.87rem;">
-                <strong>Research Question:</strong> How can mathematical algorithms determine the optimal path through a complex weighted network, and how does their computational performance change as network size increases?
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header"><h2 class="card-title">3. Hypothesis &amp; Objectives</h2><span class="badge badge-green">ROUTEX Design</span></div>
-              <p style="font-size:0.89rem;color:var(--text-secondary);margin:0 0 0.5rem;">
-                <strong>Hypothesis:</strong> On non-negative weighted sparse graphs, a binary min-heap implementation of Dijkstra&rsquo;s algorithm will scale significantly better than an <code>O(V&sup2;)</code> array-scan implementation as <code>|V|</code> grows from 10 to 400, while an admissible spatial A* heuristic will explore fewer vertices than Dijkstra.
-              </p>
-              <ul style="font-size:0.86rem;color:var(--text-secondary);padding-left:1.1rem;margin:0;">
-                <li>Implement and verify Dijkstra&rsquo;s algorithm across edge cases.</li>
-                <li>Visualize greedy vertex selection and edge relaxation step by step.</li>
-                <li>Benchmark empirical runtime vs. graph size using seeded PRNG graphs.</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="card-header"><h2 class="card-title">4. Mathematical Model</h2><span class="badge badge-cyan">Established Mathematics</span></div>
-              <p style="font-size:0.89rem;color:var(--text-secondary);margin:0;">
-                Networks are modelled as <code>G = (V, E)</code> with non-negative weights <code>w(u, v) &ge; 0</code>.
-                We seek <code>d(s, t) = min &Sigma;<sub>e &isin; P</sub> w(e)</code> via iterative edge relaxation
-                <code>d(v) = min(d(v), d(u) + w(u, v))</code>.
-              </p>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header"><h2 class="card-title">5. Algorithm Methodology</h2><span class="badge badge-cyan">Existing Algorithms + Original Code</span></div>
-              <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">
-                <strong>Established Algorithms:</strong> Dijkstra (devised 1956, published 1959) with binary min-heap <code>O((V+E) log V)</code>, Array-scan Dijkstra <code>O(V&sup2;)</code>, BFS <code>O(V+E)</code>, and A* (1968).<br/>
-                <strong>Original ROUTEX Implementation:</strong> Pure JavaScript indexed min-heap, snapshot-based rewind visualizer, admissibility checker, and interactive SVG editing engine.
-              </p>
-            </div>
-            <div class="card">
-              <div class="card-header"><h2 class="card-title">6. Experimental Methodology</h2><span class="badge badge-green">ROUTEX Experiments</span></div>
-              <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">
-                Using a deterministic Mulberry32 PRNG, connected weighted graphs of sizes <code>|V| &isin; {10, 25, 50, 100, 200, 400}</code> are generated. Each algorithm executes across repeated trials and timing is recorded via <code>performance.now()</code> alongside explored-vertex counts.
-              </p>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <h2 class="card-title">7. Editable Experimental Results Template</h2>
-              <span class="badge badge-amber">Enter Observed Data or Import</span>
-            </div>
-            <p style="font-size:0.84rem;color:var(--text-secondary);margin:0 0 0.65rem;">
-              Record your actual measured averages from the Performance Analysis Lab below (or click <em>Import Latest Performance Lab Results</em> above). Values start blank so no fabricated data is ever shown.
-            </p>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Graph Size |V|</th>
-                    <th>Avg |E|</th>
-                    <th>Dijkstra Heap (ms)</th>
-                    <th>Dijkstra Array (ms)</th>
-                    <th>A* Search (ms)</th>
-                    <th>Notes / Observations</th>
-                  </tr>
-                </thead>
-                <tbody id="exh-results-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <div class="card-header"><h2 class="card-title">8. Applications &amp; Limitations</h2></div>
-              <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">
-                <strong>Applications:</strong> GPS traffic routing, OSPF internet routing, logistics, public transit, telecom latency routing, and robotics.<br/>
-                <strong>Limitations:</strong> Dijkstra fails on negative edge weights (requiring Bellman-Ford); browser JS timings are subject to JIT compilation and timer coarsening; static graphs do not capture dynamic real-time edge updates without re-computation.
-              </p>
-            </div>
-            <div class="card">
-              <div class="card-header"><h2 class="card-title">9. Conclusion &amp; Future Scope</h2></div>
-              <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">
-                <strong>Conclusion:</strong> Graph optimization transforms complex network routing into deterministic mathematical computation, and data-structure selection (binary heap vs. array scan) measurably shapes scaling.<br/>
-                <strong>Future Scope:</strong> Bidirectional Dijkstra, Contraction Hierarchies, Bellman-Ford negative-cycle visualization, and dynamic time-dependent edge weights.
-              </p>
-            </div>
           </div>
         </div>
       </div>
@@ -4827,7 +4568,6 @@
         if (tabId === "what-if" && typeof renderWhatIfLab === "function") renderWhatIfLab(false);
         if (tabId === "beyond" && typeof renderBeyondNavigation === "function") renderBeyondNavigation();
         if (tabId === "theory") renderTheoryLiveRep();
-        if (tabId === "physical") renderPhysicalCompanion();
       }
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
@@ -6365,179 +6105,6 @@
         document.getElementById("th-neg-bf-log").innerHTML = bfLogs.map(escapeHtml).join("<br/>");
       });
 
-      /* =====================================================================
-         12. PHYSICAL MODEL COMPANION CONTROLLER
-         ===================================================================== */
-      let physUseCurrent = true;
-
-      function getPhysicalGraphModel() {
-        if (physUseCurrent) return graph;
-        const def = new GraphModel();
-        def.loadDefaultSample();
-        return def;
-      }
-
-      function renderPhysicalCompanion() {
-        const physGraph = getPhysicalGraphModel();
-        const sId = physGraph.sourceId;
-        const tId = physGraph.targetId;
-        const lbl = (id) => physGraph.getNode(id)?.label || id;
-        const res = dijkstraWithTrace(physGraph, sId, tId);
-
-        document.getElementById("phys-btn-sync-current").classList.toggle("active-mode", physUseCurrent);
-        document.getElementById("phys-btn-use-default").classList.toggle("active-mode", !physUseCurrent);
-        document.getElementById("phys-board-title").textContent = physUseCurrent
-          ? `Exact Physical Board Blueprint (Matches Current Graph, |V|=${physGraph.nodes.length})`
-          : "Exact Physical Board Blueprint (Default A\u2013G Sample)";
-        document.getElementById("phys-edge-list-title").textContent = physUseCurrent
-          ? "Printable Edge List (Current Active Graph)"
-          : "Printable Edge List (Default A\u2013G Sample)";
-
-        const badge = document.getElementById("phys-optimal-badge");
-        const legendPath = document.getElementById("phys-legend-path");
-
-        if (!res.valid) {
-          badge.className = "badge badge-red";
-          badge.textContent = "Dijkstra Blocked";
-          legendPath.textContent = res.error;
-          renderGraphToSvg(document.getElementById("svg-physical"), physGraph);
-        } else if (res.distance === Infinity) {
-          badge.className = "badge badge-amber";
-          badge.textContent = `No path ${lbl(sId)} \u2192 ${lbl(tId)}`;
-          legendPath.textContent = "No reachable path between Source and Destination.";
-          renderGraphToSvg(document.getElementById("svg-physical"), physGraph);
-        } else {
-          badge.className = "badge badge-green";
-          badge.textContent = `Optimal ${lbl(sId)} \u2192 ${lbl(tId)} = ${fmtNum(res.distance)}`;
-          legendPath.textContent = `Green path: ${res.path.map(lbl).join(" \u2192 ")} (Total = ${fmtNum(res.distance)})`;
-          renderGraphToSvg(document.getElementById("svg-physical"), physGraph, {
-            optimalNodes: new Set(res.path),
-            optimalEdges: new Set(res.pathEdgeIds || [])
-          });
-        }
-
-        const optSet = new Set(res.pathEdgeIds || []);
-        const tbody = document.getElementById("phys-edge-tbody");
-        tbody.innerHTML = physGraph.edges.length
-          ? physGraph.edges.map((e, i) => `
-            <tr class="${optSet.has(e.id) ? "row-optimal" : ""}">
-              <td class="mono">${i + 1}</td>
-              <td><strong>${escapeHtml(lbl(e.u))}</strong></td>
-              <td><strong>${escapeHtml(lbl(e.v))}</strong></td>
-              <td class="mono">${fmtNum(e.weight)}</td>
-              <td>${optSet.has(e.id) ? '<span class="badge badge-green">In Optimal Path</span>' : '<span style="color:var(--text-muted);">Alternative link</span>'}</td>
-            </tr>
-          `).join("")
-          : `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No edges in current graph.</td></tr>`;
-      }
-
-      document.getElementById("phys-btn-sync-current").addEventListener("click", () => {
-        physUseCurrent = true;
-        renderPhysicalCompanion();
-      });
-      document.getElementById("phys-btn-use-default").addEventListener("click", () => {
-        physUseCurrent = false;
-        renderPhysicalCompanion();
-      });
-      document.getElementById("phys-btn-print").addEventListener("click", () => window.print());
-      document.getElementById("phys-btn-copy-edges").addEventListener("click", async () => {
-        const physGraph = getPhysicalGraphModel();
-        const lbl = (id) => physGraph.getNode(id)?.label || id;
-        const conn = physGraph.directed ? "->" : "--";
-        const txt = physGraph.edges.map((e) => `${lbl(e.u)} ${conn} ${lbl(e.v)} : weight ${e.weight}`).join("\n");
-        try {
-          await navigator.clipboard.writeText(txt);
-          showToast("Physical edge list copied.", "success");
-        } catch (_) {
-          showToast("Clipboard unavailable; use the table below.", "error");
-        }
-      });
-
-      /* =====================================================================
-         13. EXHIBITION PRESENTATION CONTROLLER
-         ===================================================================== */
-      const EXH_STORAGE_KEY = "routex_exhibition_rows_v1";
-
-      function readExhibitionTableRows() {
-        const rows = [];
-        document.querySelectorAll("#exh-results-tbody tr").forEach((tr) => {
-          const n = tr.cells[0]?.textContent?.trim() || "";
-          const inputs = [...tr.querySelectorAll("input")];
-          if (inputs.length >= 5) {
-            rows.push({
-              size: n,
-              avgEdges: inputs[0].value,
-              dijkstraHeapMs: inputs[1].value,
-              dijkstraArrayMs: inputs[2].value,
-              astarMs: inputs[3].value,
-              notes: inputs[4].value
-            });
-          }
-        });
-        return rows;
-      }
-
-      function saveExhibitionRows() {
-        try {
-          localStorage.setItem(EXH_STORAGE_KEY, JSON.stringify(readExhibitionTableRows()));
-        } catch (_) {}
-      }
-
-      function renderExhibitionRows(rows) {
-        const tbody = document.getElementById("exh-results-tbody");
-        tbody.innerHTML = rows.map((row) => `
-          <tr>
-            <td class="mono">${escapeHtml(row.size)}</td>
-            <td><input class="editable-input mono" type="text" placeholder="\u2014" value="${escapeHtml(row.avgEdges || "")}" aria-label="Avg edges for ${escapeHtml(row.size)}" /></td>
-            <td><input class="editable-input mono" type="text" placeholder="\u2014" value="${escapeHtml(row.dijkstraHeapMs || "")}" aria-label="Dijkstra Heap ms for ${escapeHtml(row.size)}" /></td>
-            <td><input class="editable-input mono" type="text" placeholder="\u2014" value="${escapeHtml(row.dijkstraArrayMs || "")}" aria-label="Dijkstra Array ms for ${escapeHtml(row.size)}" /></td>
-            <td><input class="editable-input mono" type="text" placeholder="\u2014" value="${escapeHtml(row.astarMs || "")}" aria-label="A star ms for ${escapeHtml(row.size)}" /></td>
-            <td><input class="editable-input" type="text" placeholder="Enter observations..." value="${escapeHtml(row.notes || "")}" aria-label="Notes for ${escapeHtml(row.size)}" /></td>
-          </tr>
-        `).join("");
-        tbody.querySelectorAll("input").forEach((inp) => {
-          inp.addEventListener("input", saveExhibitionRows);
-        });
-      }
-
-      function initExhibitionTable() {
-        const defaultSizes = [10, 25, 50, 100, 200, 400];
-        let rows = defaultSizes.map((n) => ({
-          size: String(n), avgEdges: "", dijkstraHeapMs: "", dijkstraArrayMs: "", astarMs: "", notes: ""
-        }));
-        try {
-          const saved = localStorage.getItem(EXH_STORAGE_KEY);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.length) rows = parsed;
-          }
-        } catch (_) {}
-        renderExhibitionRows(rows);
-      }
-
-      document.getElementById("exh-btn-import").addEventListener("click", () => {
-        if (!latestPerfResults.length) {
-          showToast("Run an experiment in Performance Analysis Lab first.", "error");
-          return;
-        }
-        const bySize = new Map();
-        for (const r of latestPerfResults) {
-          if (!bySize.has(r.n)) bySize.set(r.n, { n: r.n, avgEdges: r.avgEdges });
-          bySize.get(r.n)[r.algKey] = r.medianTimeMs.toFixed(4);
-        }
-        const rows = [...bySize.values()].sort((a, b) => a.n - b.n).map((row) => ({
-          size: String(row.n),
-          avgEdges: String(row.avgEdges),
-          dijkstraHeapMs: row.dijkstra_heap ?? "\u2014",
-          dijkstraArrayMs: row.dijkstra_array ?? "\u2014",
-          astarMs: row.astar ?? "\u2014",
-          notes: "Measured median via ROUTEX Performance Lab"
-        }));
-        renderExhibitionRows(rows);
-        saveExhibitionRows();
-        showToast("Imported measured results into Exhibition Report.", "success");
-      });
-
       function downloadBlob(filename, content, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
@@ -6547,29 +6114,6 @@
         a.click();
         URL.revokeObjectURL(url);
       }
-
-      document.getElementById("exh-btn-export-csv").addEventListener("click", () => {
-        const rows = readExhibitionTableRows();
-        const escCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-        const csv = [
-          "Graph_Size_V,Avg_E,Dijkstra_Heap_ms,Dijkstra_Array_ms,AStar_ms,Notes",
-          ...rows.map((r) => [r.size, r.avgEdges, r.dijkstraHeapMs, r.dijkstraArrayMs, r.astarMs, r.notes].map(escCsv).join(","))
-        ].join("\n");
-        downloadBlob("routex-exhibition-results.csv", csv, "text/csv;charset=utf-8");
-        showToast("Exported Exhibition results CSV.", "success");
-      });
-
-      document.getElementById("exh-btn-export-json").addEventListener("click", () => {
-        const rows = readExhibitionTableRows();
-        downloadBlob("routex-exhibition-results.json", JSON.stringify(rows, null, 2), "application/json");
-        showToast("Exported Exhibition results JSON.", "success");
-      });
-
-      document.getElementById("exh-btn-toggle-board").addEventListener("click", () => {
-        document.getElementById("exh-container").classList.toggle("presentation-mode");
-      });
-
-      document.getElementById("exh-btn-print").addEventListener("click", () => window.print());
 
       /* =====================================================================
          14. GRAPH SUBSCRIPTION & BOOTSTRAP
@@ -6588,7 +6132,6 @@
         if (activeTab === "comparison") renderComparisonLab(resetRoles);
         if (activeTab === "what-if" && typeof renderWhatIfLab === "function") renderWhatIfLab(reason !== "what-if-sync");
         if (activeTab === "theory") renderTheoryLiveRep();
-        if (activeTab === "physical" && physUseCurrent) renderPhysicalCompanion();
 
         if (typeof updateUndoRedoButtons === "function") updateUndoRedoButtons();
         if (["add-node", "edit-edge", "add-edge", "rename-node", "delete-node", "delete-edge"].includes(reason)) {
@@ -6628,8 +6171,6 @@
       renderComparisonLab();
       renderPerformanceResults();
       renderTheoryLiveRep();
-      renderPhysicalCompanion();
-      initExhibitionTable();
 
       /* =====================================================================
          15. GUIDED AUTO TOUR CONTROLLER (13 INTERACTIVE STEPS)
@@ -6766,22 +6307,22 @@
           target: () => document.getElementById("th-neg-demo-output")
         },
         {
-          title: "Physical Model Companion",
-          desc: "Build a tactile cardboard-and-string board matching the exact digital graph, complete with printable edge list and judge pitch script.",
-          tab: "physical",
+          title: "What If? Laboratory & Sensitivity Testing",
+          desc: "Perturb any edge weight and observe the original baseline path alongside the modified route in real time.",
+          tab: "what-if",
           action: () => {
-            document.getElementById("phys-btn-sync-current").click();
+            document.getElementById("wi-preset-congestion")?.click();
           },
-          target: () => document.getElementById("svg-physical")?.closest(".card")
+          target: () => document.getElementById("wi-diff-banner")
         },
         {
-          title: "Exhibition Presentation & Imported Measurements",
-          desc: "Live measurements from the Performance Lab are imported directly into the Exhibition Report table, ready for print or CSV/JSON export.",
-          tab: "exhibition",
+          title: "Beyond Navigation: Graphs Across Sciences",
+          desc: "Shortest-path optimization models neural connectomes, electrical resistance grids, chemical activation cascades, and wildlife corridors.",
+          tab: "beyond",
           action: () => {
-            document.getElementById("exh-btn-import").click();
+            document.getElementById("beyond-btn-reset-all")?.click();
           },
-          target: () => document.getElementById("exh-results-tbody")?.closest(".card")
+          target: () => document.getElementById("beyond-labs-grid")
         }
       ];
 
